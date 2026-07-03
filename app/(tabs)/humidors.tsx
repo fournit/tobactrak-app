@@ -1,0 +1,44 @@
+import { View, Text, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Colors } from '@/constants/colors';
+
+export default function HumidorsScreen() {
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.content}>
+        <Text style={styles.label}>HUMIDORS</Text>
+        <Text style={styles.title}>Humidors</Text>
+        <Text style={styles.sub}>Environment monitoring coming soon</Text>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.bg,
+  },
+  content: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+  },
+  label: {
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 1.4,
+    color: Colors.gold,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: '800',
+    color: Colors.ink,
+    letterSpacing: -0.5,
+  },
+  sub: {
+    fontSize: 13,
+    color: Colors.ink3,
+  },
+});
