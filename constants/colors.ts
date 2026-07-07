@@ -33,7 +33,7 @@ export const Colors = {
 
   // Tab bar
   tabActive: '#B5892A',
-  tabInactive: 'rgba(26,23,20,0.35)',
-  tabBar: '#FFFFFF',
-  tabBarBorder: 'rgba(26,23,20,0.09)',
+  tabInactive: 'rgba(26,23,20,0.55)',
+  tabBar: '#F5F2EE',
+  tabBarBorder: 'rgba(26,23,20,0.18)',
 };

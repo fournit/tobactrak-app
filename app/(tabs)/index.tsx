@@ -9,6 +9,7 @@ import { useRouter } from 'expo-router';
 import { IconScan, IconChevronRight } from '@tabler/icons-react-native';
 import { useApi } from '@/hooks/useApi';
 import { useAuth } from '@/context/auth';
+import { Colors } from '@/constants/colors';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -108,7 +109,7 @@ export default function DashboardScreen() {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingWrap}>
-          <ActivityIndicator color="#B5892A" size="large" />
+          <ActivityIndicator color={Colors.gold} size="large" />
         </View>
       </SafeAreaView>
     );
@@ -153,7 +154,7 @@ export default function DashboardScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#B5892A" />
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.gold} />
         }
       >
         {/* Greeting */}
@@ -187,7 +188,12 @@ export default function DashboardScreen() {
               <Text style={styles.cardLabel}>HUMIDORS</Text>
             </View>
             {humidors.map((h, i) => (
-              <View key={h.id} style={[styles.humidorRow, i < humidors.length - 1 && styles.humidorRowBorder]}>
+              <TouchableOpacity
+                key={h.id}
+                style={[styles.humidorRow, i < humidors.length - 1 && styles.humidorRowBorder]}
+                onPress={() => router.push(`/humidors/${h.id}` as any)}
+                activeOpacity={0.7}
+              >
                 <View style={styles.humidorRowLeft}>
                   <Text style={styles.humidorName}>{h.name}</Text>
                   <Text style={styles.humidorSub}>{h.box_count} boxes</Text>
@@ -206,7 +212,7 @@ export default function DashboardScreen() {
                     </View>
                   )}
                 </View>
-              </View>
+              </TouchableOpacity>
             ))}
           </View>
         )}
@@ -224,7 +230,7 @@ export default function DashboardScreen() {
               <TouchableOpacity
                 key={s.id}
                 style={[styles.smokeRow, i < recentSmokes.length - 1 && styles.smokeRowBorder]}
-                onPress={() => s.box_id && router.push(`/box/${s.box_id}` as any)}
+                onPress={() => s.box_id && router.push(`/boxes/${s.box_id}` as any)}
                 activeOpacity={0.7}
               >
                 <View style={styles.smokeLeft}>
@@ -239,7 +245,7 @@ export default function DashboardScreen() {
                 <View style={styles.smokeRight}>
                   <Text style={styles.smokeDate}>{relativeDate(s.smoked_at)}</Text>
                   {s.rating && <Text style={styles.smokeRating}>{s.rating}</Text>}
-                  <IconChevronRight size={12} color="#8A6A3A" strokeWidth={2} />
+                  <IconChevronRight size={12} color={Colors.ink3} strokeWidth={2} />
                 </View>
               </TouchableOpacity>
             ))}
@@ -275,7 +281,7 @@ export default function DashboardScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5EFE6',
+    backgroundColor: Colors.bg,
   },
   loadingWrap: {
     flex: 1,
@@ -285,20 +291,20 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 14,
-    color: '#5C3D1A',
+    color: Colors.ink2,
     textAlign: 'center',
     paddingHorizontal: 32,
   },
   retryBtn: {
     paddingHorizontal: 24,
     paddingVertical: 10,
-    backgroundColor: '#1A1008',
+    backgroundColor: Colors.ink,
     borderRadius: 8,
   },
   retryBtnText: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#F5EFE6',
+    color: Colors.inkInverse,
   },
 
   // Nav
@@ -309,8 +315,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderBottomWidth: 0.5,
-    borderBottomColor: 'rgba(26,16,8,0.10)',
-    backgroundColor: '#F5EFE6',
+    borderBottomColor: Colors.border,
+    backgroundColor: Colors.bg,
   },
   wordmarkRow: {
     flexDirection: 'row',
@@ -319,7 +325,7 @@ const styles = StyleSheet.create({
   wordmark: {
     fontSize: 17,
     fontWeight: '800',
-    color: '#1A1008',
+    color: Colors.ink,
     letterSpacing: -0.6,
     lineHeight: 20,
   },
@@ -327,7 +333,7 @@ const styles = StyleSheet.create({
     width: 5,
     height: 5,
     borderRadius: 3,
-    backgroundColor: '#B5892A',
+    backgroundColor: Colors.gold,
     marginLeft: 2,
     marginTop: 2,
   },
@@ -335,14 +341,14 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: '#1A1008',
+    backgroundColor: Colors.ink,
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatarText: {
     fontSize: 9,
     fontWeight: '700',
-    color: '#F5EFE6',
+    color: Colors.inkInverse,
   },
 
   // Scroll
@@ -357,13 +363,13 @@ const styles = StyleSheet.create({
   // Greeting
   greeting: {
     fontSize: 11,
-    color: '#8A6A3A',
+    color: Colors.ink3,
     marginBottom: 2,
   },
   headline: {
     fontSize: 24,
     fontWeight: '800',
-    color: '#1A1008',
+    color: Colors.ink,
     letterSpacing: -0.8,
     marginBottom: 16,
   },
@@ -376,9 +382,9 @@ const styles = StyleSheet.create({
   },
   metricCard: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.bgCard,
     borderWidth: 0.5,
-    borderColor: 'rgba(26,16,8,0.10)',
+    borderColor: Colors.border,
     borderRadius: 10,
     padding: 10,
     alignItems: 'center',
@@ -386,25 +392,25 @@ const styles = StyleSheet.create({
   metricVal: {
     fontSize: 22,
     fontWeight: '800',
-    color: '#1A1008',
+    color: Colors.ink,
     letterSpacing: -0.8,
     lineHeight: 26,
     marginBottom: 3,
   },
   metricValGold: {
-    color: '#B5892A',
+    color: Colors.gold,
   },
   metricLbl: {
     fontSize: 7,
-    color: '#8A6A3A',
+    color: Colors.ink3,
     letterSpacing: 0.5,
   },
 
   // Card
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.bgCard,
     borderWidth: 0.5,
-    borderColor: 'rgba(26,16,8,0.10)',
+    borderColor: Colors.border,
     borderRadius: 10,
     padding: 12,
     marginBottom: 10,
@@ -419,11 +425,11 @@ const styles = StyleSheet.create({
     fontSize: 8,
     fontWeight: '600',
     letterSpacing: 0.8,
-    color: '#8A6A3A',
+    color: Colors.ink3,
   },
   cardLink: {
     fontSize: 9,
-    color: '#B5892A',
+    color: Colors.gold,
     fontWeight: '500',
   },
 
@@ -436,7 +442,7 @@ const styles = StyleSheet.create({
   },
   humidorRowBorder: {
     borderBottomWidth: 0.5,
-    borderBottomColor: 'rgba(26,16,8,0.08)',
+    borderBottomColor: Colors.border,
   },
   humidorRowLeft: {
     flex: 1,
@@ -445,23 +451,23 @@ const styles = StyleSheet.create({
   humidorName: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#1A1008',
+    color: Colors.ink,
     marginBottom: 1,
   },
   humidorSub: {
     fontSize: 9,
-    color: '#5C3D1A',
+    color: Colors.ink2,
     marginBottom: 5,
   },
   progressTrack: {
     height: 2,
-    backgroundColor: 'rgba(26,16,8,0.08)',
+    backgroundColor: Colors.border,
     borderRadius: 1,
     overflow: 'hidden',
   },
   progressFill: {
     height: 2,
-    backgroundColor: '#B5892A',
+    backgroundColor: Colors.gold,
     borderRadius: 1,
   },
   humidorRowRight: {
@@ -471,16 +477,16 @@ const styles = StyleSheet.create({
   humidorCount: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#1A1008',
+    color: Colors.ink,
     letterSpacing: -0.4,
     lineHeight: 18,
   },
   humidorCountLbl: {
     fontSize: 8,
-    color: '#8A6A3A',
+    color: Colors.ink3,
   },
   fillBadge: {
-    backgroundColor: 'rgba(181,137,42,0.12)',
+    backgroundColor: Colors.goldDim,
     borderRadius: 6,
     paddingHorizontal: 6,
     paddingVertical: 2,
@@ -488,7 +494,7 @@ const styles = StyleSheet.create({
   fillBadgeText: {
     fontSize: 9,
     fontWeight: '600',
-    color: '#B5892A',
+    color: Colors.gold,
   },
 
   // Smoke rows
@@ -500,7 +506,7 @@ const styles = StyleSheet.create({
   },
   smokeRowBorder: {
     borderBottomWidth: 0.5,
-    borderBottomColor: 'rgba(26,16,8,0.08)',
+    borderBottomColor: Colors.border,
   },
   smokeLeft: {
     flex: 1,
@@ -509,12 +515,12 @@ const styles = StyleSheet.create({
   smokeName: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#1A1008',
+    color: Colors.ink,
     marginBottom: 2,
   },
   smokeSub: {
     fontSize: 9,
-    color: '#5C3D1A',
+    color: Colors.ink2,
   },
   smokeRight: {
     flexDirection: 'row',
@@ -523,12 +529,12 @@ const styles = StyleSheet.create({
   },
   smokeDate: {
     fontSize: 9,
-    color: '#8A6A3A',
+    color: Colors.ink3,
   },
   smokeRating: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#B5892A',
+    color: Colors.gold,
   },
 
   // Empty state
@@ -540,17 +546,17 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 17,
     fontWeight: '700',
-    color: '#1A1008',
+    color: Colors.ink,
     letterSpacing: -0.4,
   },
   emptySub: {
     fontSize: 13,
-    color: '#8A6A3A',
+    color: Colors.ink3,
   },
 
   // Scan CTA
   scanBtn: {
-    backgroundColor: '#1A1008',
+    backgroundColor: Colors.ink,
     borderRadius: 12,
     paddingVertical: 14,
     flexDirection: 'row',
@@ -562,7 +568,7 @@ const styles = StyleSheet.create({
   scanBtnText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#F5EFE6',
+    color: Colors.inkInverse,
     letterSpacing: -0.2,
   },
   bottomPad: {

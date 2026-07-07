@@ -6,6 +6,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuth } from '@/context/auth';
+import { Colors } from '@/constants/colors';
 
 export default function LoginScreen() {
   const { login } = useAuth();
@@ -24,6 +25,16 @@ export default function LoginScreen() {
     setError('');
     setLoading(true);
     const result = await login(email.trim().toLowerCase(), password);
+    setLoading(false);
+    if (result.error) {
+      setError(result.error);
+    }
+  }
+
+  async function handleDevLogin() {
+    setError('');
+    setLoading(true);
+    const result = await login('tom.fournier@outlook.com', 'tobactrak');
     setLoading(false);
     if (result.error) {
       setError(result.error);
@@ -91,7 +102,7 @@ export default function LoginScreen() {
             activeOpacity={0.85}
           >
             {loading ? (
-              <ActivityIndicator color="#F5EFE6" size="small" />
+              <ActivityIndicator color={Colors.inkInverse} size="small" />
             ) : (
               <Text style={styles.btnPrimaryText}>Sign in</Text>
             )}
@@ -104,6 +115,17 @@ export default function LoginScreen() {
           >
             <Text style={styles.btnSecondaryText}>Create account</Text>
           </TouchableOpacity>
+
+          {__DEV__ && (
+            <TouchableOpacity
+              style={styles.btnDev}
+              onPress={handleDevLogin}
+              disabled={loading}
+              activeOpacity={0.75}
+            >
+              <Text style={styles.btnDevText}>⚡ Dev login</Text>
+            </TouchableOpacity>
+          )}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -113,7 +135,7 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5EFE6',
+    backgroundColor: Colors.bg,
   },
   scroll: {
     flexGrow: 1,
@@ -132,7 +154,7 @@ const styles = StyleSheet.create({
   wordmark: {
     fontSize: 32,
     fontWeight: '800',
-    color: '#1A1008',
+    color: Colors.ink,
     letterSpacing: -1.2,
     lineHeight: 34,
   },
@@ -140,7 +162,7 @@ const styles = StyleSheet.create({
     width: 7,
     height: 7,
     borderRadius: 4,
-    backgroundColor: '#B5892A',
+    backgroundColor: Colors.gold,
     marginLeft: 2,
     marginTop: 4,
   },
@@ -148,7 +170,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
     letterSpacing: 1.4,
     textTransform: 'uppercase',
-    color: 'rgba(26,16,8,0.35)',
+    color: Colors.ink3,
     marginTop: 8,
   },
   form: {
@@ -157,20 +179,20 @@ const styles = StyleSheet.create({
   formTitle: {
     fontSize: 24,
     fontWeight: '800',
-    color: '#1A1008',
+    color: Colors.ink,
     letterSpacing: -0.8,
     marginBottom: 4,
   },
   errorBox: {
-    backgroundColor: 'rgba(192,74,42,0.08)',
+    backgroundColor: Colors.dangerDim,
     borderWidth: 0.5,
-    borderColor: 'rgba(192,74,42,0.25)',
+    borderColor: Colors.danger,
     borderRadius: 8,
     padding: 12,
   },
   errorText: {
     fontSize: 13,
-    color: '#C04A2A',
+    color: Colors.danger,
     lineHeight: 18,
   },
   fieldGroup: {
@@ -179,21 +201,21 @@ const styles = StyleSheet.create({
   fieldLabel: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#5C3D1A',
+    color: Colors.ink2,
     letterSpacing: 0.2,
   },
   input: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.bgCard,
     borderWidth: 0.5,
-    borderColor: 'rgba(26,16,8,0.12)',
+    borderColor: Colors.border2,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 13,
     fontSize: 15,
-    color: '#1A1008',
+    color: Colors.ink,
   },
   btnPrimary: {
-    backgroundColor: '#1A1008',
+    backgroundColor: Colors.ink,
     borderRadius: 10,
     paddingVertical: 15,
     alignItems: 'center',
@@ -205,12 +227,12 @@ const styles = StyleSheet.create({
   btnPrimaryText: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#F5EFE6',
+    color: Colors.inkInverse,
     letterSpacing: -0.2,
   },
   btnSecondary: {
     borderWidth: 1,
-    borderColor: 'rgba(181,137,42,0.30)',
+    borderColor: Colors.goldBorder,
     borderRadius: 10,
     paddingVertical: 14,
     alignItems: 'center',
@@ -218,7 +240,22 @@ const styles = StyleSheet.create({
   btnSecondaryText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#B5892A',
+    color: Colors.gold,
     letterSpacing: -0.2,
+  },
+  btnDev: {
+    borderWidth: 1,
+    borderColor: Colors.goldBorder,
+    borderStyle: 'dashed',
+    borderRadius: 10,
+    paddingVertical: 12,
+    alignItems: 'center',
+    backgroundColor: Colors.goldDim,
+  },
+  btnDevText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: Colors.gold,
+    letterSpacing: -0.1,
   },
 });

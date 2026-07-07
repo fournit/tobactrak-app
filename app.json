@@ -15,14 +15,18 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.passione.tobactrak"
+      "bundleIdentifier": "com.passione.tobactrak",
+      "infoPlist": {
+        "NSCameraUsageDescription": "TobacTrak uses the camera to scan cigar box barcodes."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1A1714"
       },
-      "package": "com.passione.tobactrak"
+      "package": "com.passione.tobactrak",
+      "permissions": ["android.permission.CAMERA"]
     },
     "web": {
       "bundler": "metro",
@@ -32,7 +36,13 @@
     "plugins": [
       "expo-router",
       "expo-dev-client",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "TobacTrak uses the camera to scan cigar box barcodes."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
